@@ -1,16 +1,21 @@
-const Application = require('./frameworks/application')
-const userRouter = require('./src/user-router')
-const jsonParser = require('./frameworks/parseJson')
-const parseUrl = require('./frameworks/parseUrl')
+const http = require('http')
+const EventEmitter = require('events')
+
+const emitter = new EventEmitter()
 
 const PORT = process.env.PORT || 8080;
 
-const app = new Application();
+emitter.on('answer', (req, res) => {
+    res.writeHead(200, {'Content-Type': 'text/html'});
+    res.end('this is working');
+    console.log('hm.....')
+});
 
-app.use(jsonParser);
-app.use(parseUrl('http://localhost:' + PORT));
+const server = http.createServer((req, res) => {
+    req.on('data', () => {})
+    req.on('end', () => {
+        emitter.emit('answer', req, res);
+    })
+})
 
-app.addRouter(userRouter);
-
-
-app.listen(PORT, () => console.log(`Server running on port ${PORT}! (I think it)`))
+server.listen(PORT, () => console.log(`Server running on port ${PORT}!`))

@@ -1,0 +1,12 @@
+.App {
+    display: flow;
+    justify-content: center;
+    align-items: center;
+    background-color: #C092AD;
+    width: 100vw;
+    height: 100vh;
+}
+
+* {
+    margin: 0;
+}

@@ -7,7 +7,7 @@ const AppRouter = () => {
     const {isLoggedIn} = useContext(Context);
     const [activeRouter, setActiveRouter] = useState(!isLoggedIn ? routersForLogin : routersForLogged);
 
-    useEffect(() => setActiveRouter(isLoggedIn ? routersForLogin : routersForLogged), [isLoggedIn])
+    useEffect(() => setActiveRouter(!isLoggedIn ? routersForLogin : routersForLogged), [isLoggedIn])
     return (
         <div>
             <Routes>

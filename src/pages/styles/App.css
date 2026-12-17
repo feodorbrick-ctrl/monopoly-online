@@ -1,5 +1,5 @@
 .App {
-    display: flow;
+    display: flex;
     justify-content: center;
     align-items: center;
     background-color: #C092AD;
@@ -9,4 +9,7 @@
 
 * {
     margin: 0;
+    font-family: "Yu Gothic UI Semibold", Monaco, monospace;
+    font-size: 20px;
+    color: #463A5D;
 }

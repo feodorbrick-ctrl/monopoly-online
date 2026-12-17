@@ -1,6 +1,9 @@
 .logZone {
-    width: 15vw;
-    height: 35vh;
+    padding: 20px;
+    width: 40vw;
+    height: 20vh;
+    display: grid;
+    justify-content: center;
     background: #F5E2AB;
     color: #303841;
     border-radius: 20px;

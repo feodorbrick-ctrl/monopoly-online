@@ -1,0 +1,10 @@
+.button {
+    width: 100%;
+    padding: 5px;
+    border: #F8BED7 5px solid;
+    border-radius: 0;
+    margin-bottom: 10px;
+    :hover {
+        filter:  brightness(0.9);
+    }
+}

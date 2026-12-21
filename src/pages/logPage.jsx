@@ -17,6 +17,8 @@ const LogPage = () => {
             {switchedSignType &&
                 <div>
                     <Button styles={{padding: '10px', width: 'fit-content', position: 'absolute', left: '30vw'}} name={<div>&crarr;</div>} callback={() => setSignType(null)}/>
+                    <br/>
+                    <br/>
                     {switchedSignType}
                 </div>
             }

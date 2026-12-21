@@ -8,10 +8,13 @@ const Context = createContext(null);
 const ContextProvider = (props) => {
 
     const [isLoggedIn, setLoggedIn] = useState(false);
+    const [switchedUser, setSwitchedUser] = useState({name: "", password: ""});
 
     const contextValue = {
         isLoggedIn,
         setLoggedIn,
+        switchedUser,
+        setSwitchedUser,
     }
     return (
         <BrowserRouter>

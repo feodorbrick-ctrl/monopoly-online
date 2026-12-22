@@ -7,7 +7,7 @@ import Context from "../../../../index";
 const api = new ApiManager();
 
 const SignIn = () => {
-    const {setSwitchedUser} = useContext(Context);
+    const {setSwitchedUser, setLoggedIn} = useContext(Context);
     const [users, setUsers] = useState([]);
     const [status, setStatus] = useState('Loading');
     const [username, setUsername] = useState('');
@@ -16,7 +16,7 @@ const SignIn = () => {
     const signIn = () => {
         if (users.some(user => user.name === username && user.password === password)) {
             setSwitchedUser({name: username, password: password});
-            console.log('has')
+            setLoggedIn(true)
         }
     }
 

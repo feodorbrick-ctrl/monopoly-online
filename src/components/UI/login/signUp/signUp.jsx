@@ -6,14 +6,14 @@ import {useLocation} from "react-router-dom";
 import {ApiManager} from "../../../../frameworks/ApiManager";
 
 const SignUp = () => {
-    const {setSwitchedUser} = useContext(Context);
+    const {setSwitchedUser, setLoggedIn} = useContext(Context);
     const [username, setUsername] = useState('');
     const [password, setPassword] = useState('');
-    const location = useLocation();
     const api = new ApiManager();
     const authorization = () => {
         if (username && password) {
             setSwitchedUser({name: username, password: password});
+            setLoggedIn(true)
             console.log(username, password);
             api.request('/users', 'POST', {name: username, password: password});
         }

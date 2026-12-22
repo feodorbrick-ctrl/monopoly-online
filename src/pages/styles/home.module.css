@@ -1,0 +1,10 @@
+.home {
+    display: grid;
+}
+
+.gameButtons {
+    position: absolute;
+    right: 5vw;
+    bottom: 5vh;
+    display: grid;
+}

@@ -13,8 +13,18 @@ const Home = () => {
         console.log(games)
     }
 
-    const createRoom = () => {
-        // api.request('games', 'POST', )
+    const createRoom = async () => {
+        const games = (await api.request('games', 'GET')).body
+        console.log(games)
+        const addGame = async () => {
+            const id = Math.floor(Math.random() * 999999)
+            if (!games.some(game => game.id === id)) {
+                console.log(id)
+
+                await api.request('games', 'POST', {id, lastMessage: 'creating room'})
+            } else addGame()
+        }
+        addGame()
     }
     return (
         <div className={cl.home}>

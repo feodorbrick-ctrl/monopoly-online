@@ -2,7 +2,6 @@ import React, {useContext, useState} from 'react';
 import Input from "../../input/input";
 import Button from "../../button/button";
 import Context from "../../../../index";
-import {useLocation} from "react-router-dom";
 import {ApiManager} from "../../../../frameworks/ApiManager";
 
 const SignUp = () => {

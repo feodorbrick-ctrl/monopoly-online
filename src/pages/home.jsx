@@ -1,27 +1,42 @@
+// message construction
+// {
+//      user: username,
+//      message:
+//          {
+//              type: message type,
+//              text: message text
+//          }
+// }
+
 import React, {useContext} from 'react';
 import Context from "../index";
 import cl from './styles/home.module.css'
 import Button from "../components/UI/button/button";
 import {ApiManager} from "../frameworks/ApiManager";
+import {useNavigate} from "react-router-dom";
 
 const Home = () => {
     const {switchedUser} = useContext(Context);
     const api = new ApiManager()
+    const navigate = useNavigate();
 
     const joinRoom = async () => {
-        const games = await api.request('games', 'GET')
+        const games = await api.request('api/games', 'GET')
         console.log(games)
     }
 
     const createRoom = async () => {
-        const games = (await api.request('games', 'GET')).body
+        const games = (await api.request('api/games', 'GET')).body
         console.log(games)
         const addGame = async () => {
             const id = Math.floor(Math.random() * 999999)
             if (!games.some(game => game.id === id)) {
                 console.log(id)
 
-                await api.request('games', 'POST', {id, lastMessage: 'creating room'})
+                await api.request('api/games', 'POST', {id, lastMessage:
+                        {user: switchedUser.name, message: {type: 'log', text: 'creating room'}}
+                })
+                navigate('/game')
             } else addGame()
         }
         addGame()

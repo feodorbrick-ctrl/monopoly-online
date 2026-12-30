@@ -8,7 +8,7 @@ const Context = createContext(null);
 const ContextProvider = (props) => {
 
     const [isLoggedIn, setLoggedIn] = useState(false);
-    const [switchedUser, setSwitchedUser] = useState({name: "", password: ""});
+    const [switchedUser, setSwitchedUser] = useState({name: "", password: "", gameID: -1});
 
     const contextValue = {
         isLoggedIn,

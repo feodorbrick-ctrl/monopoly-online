@@ -5,18 +5,22 @@
     margin: 0;
     box-sizing: border-box;
     border: 3px solid #66547C;
-    overflow: hidden;
-    overflow-y: auto;
-    scroll-snap-type: y mandatory;
     position: fixed;
     right: 0;
     top: 0;
 }
 
 .chat-main {
+    height: 84%;
+    overflow-y: auto;
+    scroll-snap-type: y mandatory;
+    scrollbar-width: none;
     flex: 7;
     min-width: 0;
     display: grid;
     background-color: #FBEBDA;
 }
 
+.chat-main > * {
+    scroll-snap-align: start;
+}

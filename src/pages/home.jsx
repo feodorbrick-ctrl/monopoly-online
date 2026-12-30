@@ -21,19 +21,20 @@ const Home = () => {
     const navigate = useNavigate();
 
     const joinRoom = async () => {
-        const games = await api.request('api/games', 'GET')
+        const games = await api.request('/games', 'GET')
         console.log(games)
     }
 
     const createRoom = async () => {
-        const games = (await api.request('api/games', 'GET')).body
+        const games = (await api.request('/games', 'GET')).body
         console.log(games)
         const addGame = async () => {
             const id = Math.floor(Math.random() * 999999)
+            switchedUser.gameID = id
             if (!games.some(game => game.id === id)) {
                 console.log(id)
 
-                await api.request('api/games', 'POST', {id, lastMessage:
+                await api.request('/games', 'POST', {id, lastMessage:
                         {user: switchedUser.name, message: {type: 'log', text: 'creating room'}}
                 })
                 navigate('/game')

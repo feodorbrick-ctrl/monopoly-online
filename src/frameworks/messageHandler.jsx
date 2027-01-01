@@ -35,7 +35,7 @@ export default class MessageHandler {
         if (!message) return
         console.log("Sending message...");
         try {
-            await this.api.request('/games', 'PATCH', {id: switchedUser.gameID, message: message})
+            await this.api.request('/games', 'PATCH', {id: switchedUser.gameID, message: message, user: switchedUser.name})
             console.log(switchedUser.gameID, message);
             setMessage('')
         } catch (e) {

@@ -29,12 +29,9 @@ function Chat() {
             <main className="chat-main">
                 {Object.keys(messages).map(user => (
                     <div key={user}>
-                        <h3>{user}:</h3>
-                        <br/>
-
                         {messages[user].map((message, index) => (
                             <p key={index}>
-                                {JSON.stringify(message)}
+                                {user}: {JSON.stringify(message)}
                             </p>
                         ))}
                     </div>

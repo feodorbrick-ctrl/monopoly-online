@@ -27,6 +27,7 @@ function Chat() {
         };
 
     }, [isGameActive, switchedUser.gameID]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
 
     return (
         <div className="chat-container">

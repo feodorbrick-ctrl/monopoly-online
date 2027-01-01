@@ -22,7 +22,7 @@ const SignIn = () => {
 
     useEffect(() => {
         const getUsers = async () => {
-            const { status, body: answer } = await api.request('/api/users', 'GET');
+            const { status, body: answer } = await api.request('/users', 'GET');
             if (status === 'Ok' && Array.isArray(answer)) {
                 console.log(answer);
                 setUsers(answer);

@@ -10,12 +10,9 @@ function Chat() {
     const [messages, setMessages] = useState({});
     const [message, setMessage] = useState('');
     const { switchedUser, isGameActive } = useContext(Context);
-    const messageHandler = new MessageHandler();
-
-
+    const [messageHandler] = useState(() => new MessageHandler());
 
     useEffect(() => {
-        console.log(messages)
         if (!isGameActive || !switchedUser.gameID) return;
 
         const polling = { cancelled: false, timer: null };
@@ -25,9 +22,7 @@ function Chat() {
             polling.cancelled = true;
             clearTimeout(polling.timer);
         };
-
-    }, [isGameActive, switchedUser.gameID]);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [isGameActive, switchedUser, switchedUser.gameID, messageHandler]);
 
     return (
         <div className="chat-container">

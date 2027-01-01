@@ -24,7 +24,6 @@ const SignIn = () => {
         const getUsers = async () => {
             const { status, body: answer } = await api.request('/users', 'GET');
             if (status === 'Ok' && Array.isArray(answer)) {
-                console.log(answer);
                 setUsers(answer);
                 setStatus('OK');
             } else {

@@ -9,12 +9,15 @@ const ContextProvider = (props) => {
 
     const [isLoggedIn, setLoggedIn] = useState(false);
     const [switchedUser, setSwitchedUser] = useState({name: "", password: "", gameID: -1});
+    const [isGameActive, setGameActive] = useState(true);
 
     const contextValue = {
         isLoggedIn,
         setLoggedIn,
         switchedUser,
         setSwitchedUser,
+        isGameActive,
+        setGameActive,
     }
     return (
         <BrowserRouter>

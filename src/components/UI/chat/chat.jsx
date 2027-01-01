@@ -1,59 +1,29 @@
 
 import './chat.css';
 import { useContext, useEffect, useState } from "react";
-import { ApiManager } from "../../../frameworks/ApiManager";
 import Context from "../../../index";
 import Button from "../button/button";
+import Input from "../input/input";
+import MessageHandler from "../../../frameworks/messageHandler";
 
 function Chat() {
     const [messages, setMessages] = useState({});
-    const [isGameActive, setGameActive] = useState(true);
-    const api = new ApiManager();
-    const { switchedUser } = useContext(Context);
+    const [message, setMessage] = useState('');
+    const { switchedUser, isGameActive } = useContext(Context);
+    const messageHandler = new MessageHandler();
 
-    const addMassage = (lastMessage) => {
-        if (!lastMessage) return;
-        const message = lastMessage.message;
-        const user = lastMessage.user;
-        if (!message || message.type !== 'log' && message.text === messages[user][messages[user].length - 1]) return;
-        setMessages(prev => ({
-            ...prev,
-            [user]: [
-                ...(prev[user] || []),
-                message.text
-            ]
-        }));
-    };
+
+
     useEffect(() => {
+        console.log(messages)
         if (!isGameActive || !switchedUser.gameID) return;
 
-        let cancelled = false;
-        let timer = null;
-
-        const updateMessages = async () => {
-            try {
-                const gameID = switchedUser.gameID;
-                const games = await api.request('/games');
-                if (cancelled) return;
-                const game = games.body.find(
-                    game => game.id === gameID
-                );
-                if (game?.lastMessage) {
-                    addMassage(game.lastMessage);
-                }
-            } catch (e) {
-                console.log(e);
-            }
-            if (!cancelled) {
-                timer = setTimeout(updateMessages, 2000);
-            }
-        };
-
-        updateMessages();
+        const polling = { cancelled: false, timer: null };
+        messageHandler.updateMessages(switchedUser, polling, setMessages);
 
         return () => {
-            cancelled = true;
-            clearTimeout(timer);
+            polling.cancelled = true;
+            clearTimeout(polling.timer);
         };
 
     }, [isGameActive, switchedUser.gameID]);
@@ -63,7 +33,8 @@ function Chat() {
             <main className="chat-main">
                 {Object.keys(messages).map(user => (
                     <div key={user}>
-                        <h3>{user}</h3>
+                        <h3>{user}:</h3>
+                        <br/>
 
                         {messages[user].map((message, index) => (
                             <p key={index}>
@@ -73,8 +44,10 @@ function Chat() {
                     </div>
                 ))}
             </main>
-            <Button name="stop" callback={() => setGameActive(false)} styles={{height: '15%', position: 'absolute', bottom: '0'}}
-            />
+            <div className="chat-send">
+                <Input placeholder='message' value={message} callback={setMessage}/>
+                <Button name='send' callback={() => messageHandler.sendMessage(message, switchedUser, setMessage)}/>
+            </div>
         </div>
     );
 }
